@@ -55,7 +55,7 @@ install_deb_packages() {
 
     # Install all necessary deb-packages
     echo "Installing all necessary DEB-packages... "
-    apt install build-essential zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev libsqlite3-dev wget libbz2-dev zlib* python-pip -y
+    apt install build-essential zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev libsqlite3-dev wget libbz2-dev zlib* python3-pip -y
 }
 
 install_python2718() {
@@ -77,14 +77,14 @@ install_python2718() {
 
 
 install_python3() {
-    echo "Installing Python 3.9.9"
+    echo "Installing Python 3.13.15"
     cd /usr/src
-    wget https://www.python.org/ftp/python/3.9.9/Python-3.9.9.tgz
-    tar xzf Python-3.9.9.tgz
-    cd Python-3.9.9
+    wget https://www.python.org/ftp/python/3.13.15/Python-3.13.15.tgz
+    tar xzf Python-3.13.15.tgz
+    cd Python-3.13.15
     ./configure --prefix=/usr --enable-optimizations
     make altinstall
-    rm -f /usr/src/Python-3.9.9.tgz
+    rm -f /usr/src/Python-3.13.15.tgz
 
     # create symlink for python3
     PYTHON3_PATH=/usr/bin/python3
@@ -92,7 +92,7 @@ install_python3() {
     then
         rm -f $PYTHON3_PATH
     fi
-    ln -s /usr/bin/python3.9 $PYTHON3_PATH
+    ln -s /usr/bin/python3.13 $PYTHON3_PATH
 }
 
 ############################################################
@@ -177,10 +177,10 @@ else
 fi
 
 # Install Python 3
-# install_python3 builds Python 3.9 and repoints /usr/bin/python3 at it, and the pip pins
-# below are matched to that build -- so this must test for 3.9 specifically, not for any python3.
-echo -n "Checking if Python 3.9 is installed... "
-if ! python3 -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 9) else 1)' >/dev/null 2>&1
+# install_python3 builds Python 3.13 and repoints /usr/bin/python3 at it, and the pip pins
+# below are matched to that build -- so this must test for 3.13 specifically, not for any python3.
+echo -n "Checking if Python 3.13 is installed... "
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else 1)' >/dev/null 2>&1
 then
     echo "no"
     install_python3
@@ -195,9 +195,10 @@ fi
 /usr/local/bin/python -m pip install pip==19.2.3 -U
 /usr/local/bin/python -m pip install virtualenv==20.13.0 -U
 /usr/local/bin/python -m pip install wheel==0.37.1 -U
-python3 -m pip install pip==21.2.4 -U
-python3 -m pip install virtualenv==20.13.0 -U
-python3 -m pip install wheel==0.37.1 -U
+# same versions as in the Python 3.13 that is shipped with the Windows Execution Server
+python3 -m pip install pip==26.2.1 -U
+python3 -m pip install virtualenv==21.7.8 -U
+python3 -m pip install setuptools==81.0.0 wheel==0.48.0 -U
 
 # Configure the execution server as a service
 configure_systemctl_service
